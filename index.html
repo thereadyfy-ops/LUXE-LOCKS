@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Locks Salon | Premium Hair Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --charcoal: #1A1A1A;
+            --rose-gold: #C88A65;
+            --warm-ivory: #F5F0EB;
+            --white: #FFFFFF;
+            --warm-gray: #8A8580;
+            --rose-gold-dark: #B07855;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--charcoal);
+            background: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            line-height: 1.1;
+        }
+
+        .section-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--rose-gold);
+            margin-bottom: 16px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 16px 48px;
+            box-shadow: 0 1px 20px rgba(0,0,0,0.05);
+        }
+
+        .navbar.scrolled .nav-logo,
+        .navbar.scrolled .nav-links a {
+            color: var(--charcoal);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--rose-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--rose-gold);
+        }
+
+        .nav-cta {
+            background: var(--rose-gold);
+            color: var(--white) !important;
+            padding: 12px 28px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: var(--rose-gold-dark);
+            transform: translateY(-2px);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .mobile-menu-btn span {
+            width: 24px;
+            height: 1.5px;
+            background: var(--white);
+            transition: all 0.3s;
+        }
+
+        .navbar.scrolled .mobile-menu-btn span {
+            background: var(--charcoal);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2a1f1a 0%, #1a1210 50%, #0d0a08 100%);
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1920&q=80') center/cover;
+            opacity: 0.6;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(26,26,26,0.7), transparent);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 640px;
+            padding: 0 48px;
+            margin-left: 5%;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 5.5vw, 64px);
+            color: var(--white);
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-sub {
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--warm-ivory);
+            max-width: 540px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: var(--rose-gold);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 18px 44px;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(200, 138, 101, 0.3);
+            cursor: pointer;
+            border: none;
+        }
+
+        .hero-cta:hover {
+            background: var(--rose-gold-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(200, 138, 101, 0.4);
+        }
+
+        .hero-micro {
+            margin-top: 24px;
+            font-size: 14px;
+            color: rgba(245, 240, 235, 0.8);
+            font-style: italic;
+        }
+
+        .hero-micro a {
+            color: var(--rose-gold);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .hero-micro a:hover {
+            opacity: 0.8;
+        }
+
+        /* ===== TRUST BANNER ===== */
+        .trust-banner {
+            background: var(--warm-ivory);
+            padding: 40px 48px;
+            text-align: center;
+        }
+
+        .trust-items {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--warm-gray);
+        }
+
+        .trust-stars {
+            color: var(--rose-gold);
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        /* ===== EXPERIENCE SECTION ===== */
+        .experience {
+            padding: 120px 48px;
+            background: var(--white);
+        }
+
+        .experience-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .experience-text h2 {
+            font-size: clamp(32px, 3.5vw, 42px);
+            color: var(--charcoal);
+            margin-bottom: 24px;
+        }
+
+        .experience-text p {
+            font-size: 18px;
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--charcoal);
+            margin-bottom: 48px;
+        }
+
+        .experience-image {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+        }
+
+        .experience-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .experience-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .pillar-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .pillar-card {
+            background: var(--warm-ivory);
+            padding: 32px;
+            border-radius: 4px;
+        }
+
+        .pillar-icon {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .pillar-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--charcoal);
+        }
+
+        .pillar-card p {
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.6;
+            color: var(--warm-gray);
+            margin: 0;
+        }
+
+        /* ===== SERVICES ===== */
+        .services {
+            background: var(--charcoal);
+            padding: 120px 48px;
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .services-header h2 {
+            font-size: clamp(32px, 3.5vw, 42px);
+            color: var(--white);
+        }
+
+        .service-cards {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+        }
+
+        .service-card-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease;
+        }
+
+        .service-card:hover .service-card-bg {
+            transform: scale(1.05);
+        }
+
+        .service-card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 120px 32px 32px;
+            background: linear-gradient(to top, rgba(26,26,26,0.95) 0%, rgba(26,26,26,0.4) 60%, transparent 100%);
+        }
+
+        .service-price {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--rose-gold);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .service-link {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--rose-gold);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s;
+        }
+
+        .service-link:hover {
+            gap: 14px;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery {
+            background: var(--warm-ivory);
+            padding: 120px 48px;
+            text-align: center;
+        }
+
+        .gallery h2 {
+            font-size: clamp(32px, 3.5vw, 42px);
+            color: var(--charcoal);
+            margin-bottom: 12px;
+        }
+
+        .gallery-sub {
+            font-size: 18px;
+            font-style: italic;
+            color: var(--warm-gray);
+            margin-bottom: 48px;
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item.tall {
+            grid-row: span 2;
+        }
+
+        .gallery-cta {
+            margin-top: 48px;
+        }
+
+        .gallery-cta a {
+            color: var(--rose-gold);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-cta a:hover {
+            opacity: 0.7;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: var(--white);
+            padding: 120px 48px;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .testimonial-carousel {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-slide {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 64px;
+            align-items: center;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .testimonial-slide.active {
+            display: grid;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .testimonial-portrait {
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+        }
+
+        .testimonial-portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-quote {
+            position: relative;
+        }
+
+        .quote-mark {
+            font-family: 'Playfair Display', serif;
+            font-size: 120px;
+            color: var(--rose-gold);
+            opacity: 0.15;
+            line-height: 0.6;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+        }
+
+        .testimonial-quote p {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--charcoal);
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--charcoal);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .testimonial-service {
+            font-size: 13px;
+            color: var(--warm-gray);
+            margin-top: 4px;
+        }
+
+        .testimonial-stars {
+            color: var(--rose-gold);
+            font-size: 16px;
+            letter-spacing: 3px;
+            margin-top: 12px;
+        }
+
+        .testimonial-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 48px;
+        }
+
+        .testimonial-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--warm-gray);
+            opacity: 0.3;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .testimonial-dot.active {
+            background: var(--rose-gold);
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        /* ===== PRE-FOOTER CTA ===== */
+        .pre-footer {
+            background: var(--rose-gold);
+            padding: 80px 48px;
+            text-align: center;
+        }
+
+        .pre-footer h2 {
+            font-size: clamp(28px, 3vw, 36px);
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .pre-footer p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 32px;
+        }
+
+        .pre-footer .hero-cta {
+            background: var(--white);
+            color: var(--charcoal);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .pre-footer .hero-cta:hover {
+            background: var(--warm-ivory);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--charcoal);
+            padding: 80px 48px 40px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 48px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--warm-gray);
+            line-height: 1.7;
+            max-width: 280px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--rose-gold);
+            margin-bottom: 24px;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--warm-gray);
+            line-height: 2;
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--rose-gold);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 64px auto 0;
+            padding-top: 32px;
+            border-top: 1px solid rgba(138, 133, 128, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: var(--warm-gray);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            color: var(--warm-gray);
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: var(--rose-gold);
+        }
+
+        /* ===== BOOKING MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 26, 0.85);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--warm-ivory);
+            border-radius: 8px;
+            max-width: 520px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlide 0.4s ease;
+        }
+
+        @keyframes modalSlide {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--charcoal);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .modal-header {
+            padding: 40px 40px 0;
+        }
+
+        .modal-header h3 {
+            font-size: 28px;
+            color: var(--charcoal);
+            margin-bottom: 8px;
+        }
+
+        .modal-header p {
+            font-size: 14px;
+            color: var(--warm-gray);
+        }
+
+        .modal-form {
+            padding: 32px 40px 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid rgba(138, 133, 128, 0.3);
+            border-radius: 4px;
+            background: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--charcoal);
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--rose-gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-top: 3px;
+        }
+
+        .checkbox-group label {
+            font-size: 13px;
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0;
+            color: var(--warm-gray);
+            line-height: 1.5;
+        }
+
+        .modal-submit {
+            width: 100%;
+            background: var(--rose-gold);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+
+        .modal-submit:hover {
+            background: var(--rose-gold-dark);
+        }
+
+        .modal-success {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .modal-success.active {
+            display: block;
+        }
+
+        .modal-success h3 {
+            font-size: 28px;
+            color: var(--charcoal);
+            margin-bottom: 16px;
+        }
+
+        .modal-success p {
+            color: var(--warm-gray);
+            margin-bottom: 32px;
+        }
+
+        .calendar-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .calendar-btn {
+            padding: 12px 24px;
+            border: 1px solid var(--charcoal);
+            background: transparent;
+            color: var(--charcoal);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .calendar-btn:hover {
+            background: var(--charcoal);
+            color: var(--white);
+        }
+
+        /* ===== MOBILE STICKY CTA ===== */
+        .mobile-sticky-cta {
+            display: none;
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+        }
+
+        .mobile-sticky-cta button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--rose-gold);
+            border: none;
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(200, 138, 101, 0.4);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-sticky-cta button:hover {
+            transform: scale(1.1);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .experience-inner {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .experience-image {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .pillar-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .service-cards {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonial-slide {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .testimonial-portrait {
+                max-width: 200px;
+                margin: 0 auto;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 16px 24px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero-content {
+                padding: 0 24px;
+                margin-left: 0;
+                text-align: center;
+            }
+
+            .hero-sub {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .trust-items {
+                gap: 24px;
+            }
+
+            .experience,
+            .services,
+            .gallery,
+            .testimonials {
+                padding: 80px 24px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .mobile-sticky-cta {
+                display: block;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">LUXE LOCKS</a>
+        <ul class="nav-links">
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#" class="nav-cta" onclick="openModal()">Book Now</a></li>
+        </ul>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>Hair That Speaks<br>Before You Do</h1>
+            <p class="hero-sub">Step into a space where precision meets intuition. Our master stylists don't just cut hair—they curate confidence, one bespoke transformation at a time. From lived-in balayage to razor-sharp editorial cuts, every detail is designed around you.</p>
+            <button class="hero-cta" onclick="openModal()">Book Your Consultation</button>
+            <p class="hero-micro">New guest? Enjoy 20% off your first visit. <a href="#services">Explore Our Services →</a></p>
+        </div>
+    </section>
+
+    <!-- TRUST BANNER -->
+    <section class="trust-banner">
+        <div class="section-label">Trusted By Those Who Know The Difference</div>
+        <div class="trust-items">
+            <div class="trust-item">
+                <span class="trust-stars">★★★★★</span>
+                <span>4.9 Google Reviews (200+)</span>
+            </div>
+            <div class="trust-item">
+                <span>🏆</span>
+                <span>Voted Best Salon 2024 — City Magazine</span>
+            </div>
+            <div class="trust-item">
+                <span>📰</span>
+                <span>As Featured In: Vogue, Allure</span>
+            </div>
+            <div class="trust-item">
+                <span>✓</span>
+                <span>Redken & Olaplex Certified</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="experience" id="experience">
+        <div class="experience-inner">
+            <div class="experience-text">
+                <div class="section-label">The Luxe Locks Difference</div>
+                <h2>This Isn't a Haircut.<br>It's a Collaboration.</h2>
+                <p>We believe great hair starts with being heard. Before scissors touch strands, we sit with you. We study your texture, your lifestyle, your ambitions. Then—and only then—we craft a look that moves with you, grows with you, and turns heads without trying too hard.</p>
+                <div class="pillar-cards">
+                    <div class="pillar-card">
+                        <div class="pillar-icon">🎨</div>
+                        <h4>The Artists</h4>
+                        <p>Each of our 8 stylists holds advanced certifications in color theory, precision cutting, and texture-specific techniques. Average 10+ years behind the chair.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <div class="pillar-icon">🧴</div>
+                        <h4>The Products</h4>
+                        <p>We partner with Redken, Olaplex, and Oribe because your hair deserves chemistry that protects, not just performs.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <div class="pillar-icon">🕯️</div>
+                        <h4>The Space</h4>
+                        <p>Complimentary prosecco, heated massage shampoo chairs, and a strict no-rush policy. Your time is sacred here.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="experience-image">
+                <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=800&q=80" alt="Stylist consulting with client">
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="services">
+        <div class="services-header">
+            <div class="section-label">Our Craft</div>
+            <h2>Services Designed Around You</h2>
+        </div>
+        <div class="service-cards">
+            <div class="service-card" onclick="openModal()">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80')"></div>
+                <div class="service-card-overlay">
+                    <div class="service-price">From $85</div>
+                    <h3>Signature Cuts & Styling</h3>
+                    <p>Precision cutting for all textures—whether you crave a sharp bob, effortless layers, or a complete reinvention. Includes a luxurious wash, scalp massage, and styling lesson.</p>
+                    <a href="#" class="service-link">Explore Cuts →</a>
+                </div>
+            </div>
+            <div class="service-card" onclick="openModal()">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80')"></div>
+                <div class="service-card-overlay">
+                    <div class="service-price">From $195</div>
+                    <h3>Balayage & Custom Color</h3>
+                    <p>Sun-kissed dimension, rich brunettes, or bold platinum—every color is hand-painted and formulated to complement your skin tone and grow out gracefully.</p>
+                    <a href="#" class="service-link">Explore Color →</a>
+                </div>
+            </div>
+            <div class="service-card" onclick="openModal()">
+                <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=80')"></div>
+                <div class="service-card-overlay">
+                    <div class="service-price">From $65</div>
+                    <h3>Luxury Treatments</h3>
+                    <p>Keratin smoothing, Olaplex rebuilding, or our signature scalp ritual. These aren't add-ons—they're investments in hair that feels as incredible as it looks.</p>
+                    <a href="#" class="service-link">Explore Treatments →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery" id="gallery">
+        <div class="section-label">Real Results, Real Confidence</div>
+        <h2>The Transformation Gallery</h2>
+        <p class="gallery-sub">Scroll. Swoon. Imagine yourself in the chair.</p>
+        <div class="gallery-grid">
+            <div class="gallery-item tall">
+                <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=600&q=80" alt="Hair transformation 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80" alt="Hair transformation 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Hair transformation 3">
+            </div>
+            <div class="gallery-item tall">
+                <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80" alt="Hair transformation 4">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=80" alt="Hair transformation 5">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80" alt="Hair transformation 6">
+            </div>
+        </div>
+        <div class="gallery-cta">
+            <a href="#" onclick="openModal()">Ready for your own reveal? Book Your Visit →</a>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials" id="testimonials">
+        <div class="testimonials-header">
+            <div class="section-label">Words From Our Guests</div>
+        </div>
+        <div class="testimonial-carousel">
+            <div class="testimonial-slide active" data-slide="0">
+                <div class="testimonial-portrait">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt="Elena M.">
+                </div>
+                <div class="testimonial-quote">
+                    <div class="quote-mark">"</div>
+                    <p>I've never felt so understood by a stylist. Sarah didn't just ask what I wanted—she asked how I live. The cut she gave me looks incredible straight out of bed and even better when I style it. I've gotten more compliments in three weeks than in three years.</p>
+                    <div class="testimonial-author">Elena M.</div>
+                    <div class="testimonial-service">Balayage & Cut</div>
+                    <div class="testimonial-stars">★★★★★</div>
+                </div>
+            </div>
+            <div class="testimonial-slide" data-slide="1">
+                <div class="testimonial-portrait">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Jordan T.">
+                </div>
+                <div class="testimonial-quote">
+                    <div class="quote-mark">"</div>
+                    <p>The consultation alone was worth the visit. They took photos of my hair in natural light, talked through my color history, and set realistic expectations. Six months later, my balayage still looks intentional. No brass, no banding—just beautiful, expensive-looking color.</p>
+                    <div class="testimonial-author">Jordan T.</div>
+                    <div class="testimonial-service">Custom Color</div>
+                    <div class="testimonial-stars">★★★★★</div>
+                </div>
+            </div>
+            <div class="testimonial-slide" data-slide="2">
+                <div class="testimonial-portrait">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80" alt="Priya S.">
+                </div>
+                <div class="testimonial-quote">
+                    <div class="quote-mark">"</div>
+                    <p>I walked in stressed and walked out floating. The scalp massage, the prosecco, the fact that nobody rushed me... this is self-care, not just a salon appointment. I'm a client for life.</p>
+                    <div class="testimonial-author">Priya S.</div>
+                    <div class="testimonial-service">Luxury Treatment Package</div>
+                    <div class="testimonial-stars">★★★★★</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-dots">
+            <button class="testimonial-dot active" onclick="goToSlide(0)"></button>
+            <button class="testimonial-dot" onclick="goToSlide(1)"></button>
+            <button class="testimonial-dot" onclick="goToSlide(2)"></button>
+        </div>
+    </section>
+
+    <!-- PRE-FOOTER CTA -->
+    <section class="pre-footer">
+        <h2>Your Best Hair Is One Click Away</h2>
+        <p>New guests receive 20% off their first service. Complimentary consultations available.</p>
+        <button class="hero-cta" onclick="openModal()">Reserve Your Chair</button>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h3>LUXE LOCKS</h3>
+                <p>Where artistry meets intention. We're not just styling hair—we're curating the confidence you carry into every room.</p>
+            </div>
+            <div class="footer-col">
+                <h4>The Salon</h4>
+                <p>1427 Maple Avenue, Suite 300</p>
+                <p>[Your City], [State] [ZIP]</p>
+                <p style="margin-top: 16px;"><strong>Tue – Fri:</strong> 10:00 AM – 7:00 PM</p>
+                <p><strong>Saturday:</strong> 9:00 AM – 5:00 PM</p>
+                <p><strong>Sun – Mon:</strong> Closed</p>
+            </div>
+            <div class="footer-col">
+                <h4>Let's Connect</h4>
+                <a href="tel:5552348890">(555) 234-8890</a>
+                <a href="mailto:hello@luxelockssalon.com">hello@luxelockssalon.com</a>
+                <a href="#" onclick="openModal()">Book Online</a>
+                <a href="#">Send a Message</a>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="#services">Services & Pricing</a>
+                <a href="#">Meet the Stylists</a>
+                <a href="#">Gift Cards</a>
+                <a href="#">Careers</a>
+                <a href="#">Press & Partnerships</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Luxe Locks Salon. All rights reserved.</p>
+            <div class="footer-social">
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="Pinterest">📌</a>
+                <a href="#" aria-label="TikTok">🎵</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOOKING MODAL -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="modalFormContent">
+                <div class="modal-header">
+                    <h3>Reserve Your Chair</h3>
+                    <p>Complete the form below and we'll confirm your appointment within 2 hours.</p>
+                </div>
+                <form class="modal-form" onsubmit="handleBooking(event)">
+                    <div class="form-group">
+                        <label for="service">Select Service</label>
+                        <select id="service" required>
+                            <option value="">Choose a service...</option>
+                            <option value="cut">Signature Cut & Style — From $85</option>
+                            <option value="color">Balayage & Custom Color — From $195</option>
+                            <option value="treatment">Luxury Treatment — From $65</option>
+                            <option value="consultation">Complimentary Consultation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="stylist">Preferred Stylist (Optional)</label>
+                        <select id="stylist">
+                            <option value="">No preference — surprise me</option>
+                            <option value="sarah">Sarah — Color Specialist</option>
+                            <option value="marcus">Marcus — Precision Cuts</option>
+                            <option value="jordan">Jordan — Texture & Curls</option>
+                            <option value="priya">Priya — Balayage Expert</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Preferred Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Preferred Time</label>
+                            <select id="time" required>
+                                <option value="">Select...</option>
+                                <option value="morning">Morning (9am–12pm)</option>
+                                <option value="afternoon">Afternoon (12pm–4pm)</option>
+                                <option value="evening">Evening (4pm–7pm)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="(555) 000-0000" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="you@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Special Requests (Optional)</label>
+                        <textarea id="notes" placeholder="Any allergies, hair history, or specific goals..."></textarea>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="reminders" checked>
+                        <label for="reminders">Text me appointment reminders 24 hours before</label>
+                    </div>
+                    <button type="submit" class="modal-submit">Confirm My Appointment</button>
+                </form>
+            </div>
+            <div class="modal-success" id="modalSuccess">
+                <div style="font-size: 48px; margin-bottom: 16px;">✨</div>
+                <h3>You're In!</h3>
+                <p>We'll send a confirmation to your email shortly. See you soon!</p>
+                <div class="calendar-buttons">
+                    <button class="calendar-btn">Add to Google Calendar</button>
+                    <button class="calendar-btn">Add to Apple Calendar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE STICKY CTA -->
+    <div class="mobile-sticky-cta">
+        <button onclick="openModal()" aria-label="Book Now">📅</button>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Booking Modal
+        function openModal() {
+            document.getElementById('bookingModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            document.body.style.overflow = '';
+            // Reset form after a delay
+            setTimeout(() => {
+                document.getElementById('modalFormContent').style.display = 'block';
+                document.getElementById('modalSuccess').classList.remove('active');
+            }, 300);
+        }
+
+        // Close modal on overlay click
+        document.getElementById('bookingModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('bookingModal')) {
+                closeModal();
+            }
+        });
+
+        // Handle booking submission
+        function handleBooking(e) {
+            e.preventDefault();
+            document.getElementById('modalFormContent').style.display = 'none';
+            document.getElementById('modalSuccess').classList.add('active');
+        }
+
+        // Testimonial Carousel
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.testimonial-dot');
+
+        function goToSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        // Auto-advance testimonials
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            goToSlide(currentSlide);
+        }, 6000);
+
+        // Set minimum date to today
+        document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'rgba(255,255,255,0.98)';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '24px';
+            navLinks.style.gap = '20px';
+            navLinks.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+        }
+    </script>
+
+</body>
+</html>
